@@ -1,3 +1,4 @@
+//PREVIOUS GREATER ELEMENT CONCEPT
 class StockSpanner {
     Stack<int[]> s; //stores:- value | index
     int i;
