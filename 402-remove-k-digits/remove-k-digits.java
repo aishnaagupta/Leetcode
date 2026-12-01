@@ -5,7 +5,7 @@ class Solution {
         }
         Stack<Integer> s = new Stack<>();
         for (int i = 0; i < num.length(); i++) {
-            while (!s.isEmpty() && k > 0 && s.peek() > num.charAt(i) - '0') {
+            while (k > 0 && !s.isEmpty() && s.peek() > num.charAt(i) - '0') {
                 s.pop();
                 k--;
             }
@@ -25,7 +25,6 @@ class Solution {
         while (!s.isEmpty()) {
             sb.append(s.pop());
         }
-
         sb.reverse();
 
         while (sb.length() > 1 && sb.charAt(0) == '0') {
