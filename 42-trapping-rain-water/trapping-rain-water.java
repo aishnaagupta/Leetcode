@@ -1,38 +1,39 @@
 class Solution {
     public int trap(int[] height) {
-        int[] premax = PrefixMax(height);
-        int[] suffmax = SuffixMax(height);
-
+        int[] prefix = PrefixMax(height);
+        int[] suffix = SuffixMax(height);
         int total = 0;
-        for (int i = 0; i < height.length; i++) {
-            int leftmax = premax[i];
-            int rightmax = suffmax[i];
 
-            if (height[i] < leftmax && height[i] < rightmax) { //the position we are at should be in between the left and right max so as to collect water
-                total += Math.min(leftmax, rightmax) - height[i];
+        for (int i = 0; i < height.length; i++) {
+            int p = prefix[i];
+            int s = suffix[i];
+
+            if (height[i] < p && height[i] < s) {
+                total += Math.min(p, s) - height[i];
             }
         }
-
         return total;
     }
 
-    public int[] PrefixMax(int[] arr) { 
+    public int[] PrefixMax(int[] arr) {
         int n = arr.length;
-        int[] ans = new int[n];
-        ans[0] = arr[0];
+        int[] prefix = new int[n];
+        prefix[0] = arr[0];
+
         for (int i = 1; i < n; i++) {
-            ans[i] = Math.max(ans[i - 1], arr[i]);
+            prefix[i] = Math.max(prefix[i - 1], arr[i]);
         }
-        return ans;
+        return prefix;
     }
 
     public int[] SuffixMax(int[] arr) {
         int n = arr.length;
-        int[] ans = new int[n];
-        ans[n - 1] = arr[n - 1];
+        int[] suffix = new int[n];
+        suffix[n - 1] = arr[n - 1];
+
         for (int i = n - 2; i >= 0; i--) {
-            ans[i] = Math.max(ans[i + 1], arr[i]);
+            suffix[i] = Math.max(suffix[i + 1], arr[i]);
         }
-        return ans;
+        return suffix;
     }
 }
