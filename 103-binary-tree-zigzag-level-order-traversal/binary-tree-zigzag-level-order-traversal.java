@@ -16,17 +16,17 @@
 class Solution {
     public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
         List<List<Integer>> ans = new ArrayList<>();
-
         if (root == null) {
             return ans;
         }
+
         Deque<TreeNode> deque = new LinkedList<>();
         deque.addFirst(root);
         boolean reverse = false;
 
         while (!deque.isEmpty()) {
             int level = deque.size();
-            List<Integer> list = new ArrayList<>(level);
+            List<Integer> list = new ArrayList<>();
 
             for (int i = 0; i < level; i++) {
                 if (!reverse) {
