@@ -10,8 +10,8 @@
  */
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        ListNode dummyHead = new ListNode(0); //new list creation
-        ListNode tail = dummyHead; //tail=dummyH=0
+        ListNode dup = new ListNode(0);
+        ListNode tail = dup;
         int carry = 0;
 
         while (l1 != null || l2 != null || carry != 0) {
@@ -22,16 +22,16 @@ class Solution {
             int digit = sum % 10;
             carry = sum / 10;
 
-            ListNode node = new ListNode(digit); //add sum node at the end of new list
-            tail.next = node; //0 now points to new node(new node successfully added at the end)
-            tail = tail.next; //move tail forward
+            ListNode node = new ListNode(digit);
+            tail.next = node;
+            tail = tail.next;
 
             l1 = (l1 != null) ? l1.next : null;
             l2 = (l2 != null) ? l2.next : null;
         }
 
-        ListNode res = dummyHead.next; //ignore starting head taken as 0
-        dummyHead.next = null; //detach dummyHead (ie. 0) from res list
-        return res; //eg 7->0->8
+        ListNode ans = dup.next;
+        dup.next = null;
+        return ans;
     }
 }
