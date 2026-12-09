@@ -21,10 +21,9 @@ class Solution {
 
         ArrayList<String> list = new ArrayList<>();
         for (int i = 0; i < letters.length(); i++) {
-            char toAdd = letters.charAt(i);
-            list.addAll(pad(p + toAdd, up.substring(1)));
+            char toadd = letters.charAt(i);
+            list.addAll(pad(p + toadd, up.substring(1)));
         }
-
         return list;
     }
 }
