@@ -3,11 +3,10 @@ class Solution {
         if (digits.isEmpty()) {
             return new ArrayList<>();
         }
-
         return pad("", digits);
     }
 
-    public ArrayList<String> pad(String p, String up) {
+    public static List<String> pad(String p, String up) {
         if (up.isEmpty()) {
             ArrayList<String> list = new ArrayList<>();
             list.add(p);
@@ -24,6 +23,7 @@ class Solution {
             char toadd = letters.charAt(i);
             list.addAll(pad(p + toadd, up.substring(1)));
         }
+
         return list;
     }
 }
