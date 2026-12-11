@@ -3,7 +3,7 @@ class Solution {
         Arrays.sort(nums);
         int n = nums.length;
 
-        int res = nums[0] + nums[1] + nums[2]; //initial assumption
+        int ans = nums[0] + nums[1] + nums[2];
 
         for (int i = 0; i < n - 2; i++) {
             int j = i + 1;
@@ -12,8 +12,8 @@ class Solution {
             while (j < k) {
                 int sum = nums[i] + nums[j] + nums[k];
 
-                if (Math.abs(target - sum) < Math.abs(target - res)) {
-                    res = sum;
+                if (Math.abs(target - sum) < Math.abs(target - ans)) {
+                    ans = sum;
                 }
 
                 if (sum == target) {
@@ -27,6 +27,6 @@ class Solution {
                 }
             }
         }
-        return res;
+        return ans;
     }
 }
